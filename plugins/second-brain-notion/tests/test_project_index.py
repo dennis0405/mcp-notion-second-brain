@@ -8,11 +8,11 @@ class ProjectIndexTests(unittest.TestCase):
         result = prepare_project(
             {
                 "project_name": "second brain",
-                "repo": "second_brain/second-brain-notion",
+                "repo": "mcp-notion-second-brain",
                 "default_tags": ["second-brain", "notion", "mcp"],
                 "important_commands": [
-                    "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests",
-                    "python3 tools/validate_plugin.py <plugin-root>",
+                    "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s plugins/second-brain-notion/tests -t plugins/second-brain-notion",
+                    "python3 /path/to/validate_plugin.py plugins/second-brain-notion",
                 ],
             }
         )

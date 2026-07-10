@@ -1,10 +1,12 @@
 {
   "name": "second-brain-notion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Capture and retrieve reusable Codex work memories in Notion on explicit request.",
   "author": {
     "name": "Second Brain Notion Contributors"
   },
+  "homepage": "https://github.com/dennis0405/mcp-notion-second-brain",
+  "repository": "https://github.com/dennis0405/mcp-notion-second-brain",
   "license": "MIT",
   "keywords": [
     "codex",

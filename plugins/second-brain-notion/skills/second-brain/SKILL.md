@@ -125,7 +125,12 @@ Use stdin with `--record-json -` when convenient.
 
 ## Notion Setup Workflow
 
-Create or select the user's private Notion root page. If local config exists, use the root page URL from `config/second-brain.local.json`; otherwise ask the user which root page to use.
+Run this when the user asks to set up, initialize, bootstrap, or configure the second-brain Notion workspace, especially with a request like:
+
+- `$second-brain setup https://app.notion.com/p/<page-id>`
+- `second brain을 이 Notion page에 세팅해줘: <page-url>`
+
+Setup creates Notion databases under the user's chosen private root page and writes user-specific configuration outside the plugin directory.
 
 Example root page URL format:
 
@@ -133,22 +138,84 @@ Example root page URL format:
 https://app.notion.com/p/<your-root-page-id>
 ```
 
-Create these databases under that page:
+1. Run the setup doctor from the plugin root:
+
+```bash
+python3 scripts/setup_notion.py doctor
+```
+
+If `doctor` reports that Notion MCP is not registered, tell the user to run:
+
+```bash
+codex mcp add notion --url https://mcp.notion.com/mcp --oauth-resource https://mcp.notion.com
+codex mcp login notion
+```
+
+2. Use Notion MCP to verify the live connection:
+   - Fetch `self` or otherwise verify the current Notion workspace identity.
+   - Fetch the provided root page URL or page ID to verify the authenticated user can access it.
+   - If Notion MCP auth fails, report the failed setup and ask the user to run `codex mcp login notion`.
+
+3. Prepare the setup plan:
+
+```bash
+python3 scripts/setup_notion.py prepare --root-page-url <root-page-url>
+```
+
+Use the returned schemas to create these databases under the root page:
 
 - `Codex Memory`
 - `Codex Project Index`
 
-Use `config/notion-database-schemas.sql` as the schema source. Create the two base databases first, then add the cross-database relation once both data source IDs are known:
+4. Create the two base databases with Notion MCP create-database:
+   - Parent: the provided root page ID
+   - Title/schema: `Codex Project Index` from the setup plan
+   - Title/schema: `Codex Memory` from the setup plan
 
-- `Codex Project Index.Memories` relates to `Codex Memory`
-- `Codex Memory.Project` is the synced relation back to `Codex Project Index`
-
-After creation, fetch both databases and record:
+5. Fetch both created databases or data sources and record:
 
 - database id
 - data source URL, like `collection://...`
 
-Do not store credentials in config. Keep workspace-specific page IDs, database IDs, and data source URLs in ignored local config, not in public plugin files.
+6. Add the cross-database relation after both data source IDs are known:
+
+- `Codex Project Index.Memories` relates to `Codex Memory`
+- `Codex Memory.Project` is the synced relation back to `Codex Project Index`
+
+Use Notion MCP update-data-source on the `Codex Project Index` data source with:
+
+```sql
+ADD COLUMN "Memories" RELATION('<MEMORY_DATA_SOURCE_ID>', DUAL 'Project')
+```
+
+7. Ask the user for permission before writing config outside the plugin directory. The default config path is:
+
+```text
+~/.config/second-brain-notion/config.json
+```
+
+`SECOND_BRAIN_CONFIG` can override this path.
+
+8. After permission, write config with:
+
+```bash
+python3 scripts/setup_notion.py write-config \
+  --root-page-url <root-page-url> \
+  --project-database-id <project-database-id> \
+  --project-data-source-url <project-data-source-url> \
+  --memory-database-id <memory-database-id> \
+  --memory-data-source-url <memory-data-source-url> \
+  --yes
+```
+
+Add `--force` only when intentionally overwriting an existing config file.
+
+9. Verify setup:
+   - Fetch `Codex Project Index` and confirm `Memories` exists.
+   - Fetch `Codex Memory` and confirm `Project` exists.
+   - Report the config path and both data source URLs.
+
+Do not store credentials in config. Keep workspace-specific page IDs, database IDs, and data source URLs in the external user config, not in public plugin files.
 
 ## Manual Retrieval Workflow
 

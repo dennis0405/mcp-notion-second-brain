@@ -83,4 +83,16 @@ Use:
 config/notion-database-schemas.sql
 ```
 
-After creating databases, fetch them and store the database ids and `collection://...` data source URLs in ignored local config.
+The setup helper reads this schema source:
+
+```bash
+python3 scripts/setup_notion.py prepare --root-page-url <root-page-url>
+```
+
+After creating databases, fetch them and store the database ids and `collection://...` data source URLs in external user config:
+
+```text
+~/.config/second-brain-notion/config.json
+```
+
+`SECOND_BRAIN_CONFIG` can override the config path. Do not store user-specific Notion IDs in plugin files.

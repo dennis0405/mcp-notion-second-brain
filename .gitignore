@@ -5,8 +5,11 @@ __pycache__/
 .ruff_cache/
 config/second-brain.local.json
 config/*.local.json
+plugins/second-brain-notion/config/*.local.json
 .env
 .env.*
 !.env.example
-.agents
+.agents/*
+!.agents/plugins/
+!.agents/plugins/marketplace.json
 .codex

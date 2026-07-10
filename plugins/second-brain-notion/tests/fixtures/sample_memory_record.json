@@ -32,19 +32,19 @@
     "Use standalone Notion MCP instead of the Codex apps connector.",
     "Save only on explicit user request.",
     "Retrieve second-brain context only on explicit user request.",
-    "Keep workspace-specific Notion page, database, and data source IDs in ignored local config."
+    "Keep workspace-specific Notion page, database, and data source IDs in external user config."
   ],
   "commands_and_results": [
-    "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests passed",
-    "python3 tools/validate_plugin.py <plugin-root> passed"
+    "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s plugins/second-brain-notion/tests -t plugins/second-brain-notion passed",
+    "python3 /path/to/validate_plugin.py plugins/second-brain-notion passed"
   ],
   "gotchas": [
-    "Do not commit config/second-brain.local.json.",
+    "Do not commit user-specific Notion IDs.",
     "Notion relation properties expect the related Project Index page URL as a JSON array string.",
     "If Notion auth or schema validation fails, report the failed save instead of writing a local fallback copy."
   ],
   "followups": [
-    "After creating the Notion databases, copy config/second-brain.example.json to config/second-brain.local.json and fill local IDs.",
+    "After creating the Notion databases, write IDs to ~/.config/second-brain-notion/config.json.",
     "Add project-specific tags and retrieval hints when adapting this sample to another workspace."
   ],
   "retrieval_hints": [

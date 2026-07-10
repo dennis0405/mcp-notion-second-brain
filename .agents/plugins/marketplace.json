@@ -1,0 +1,20 @@
+{
+  "name": "second-brain",
+  "interface": {
+    "displayName": "Second Brain"
+  },
+  "plugins": [
+    {
+      "name": "second-brain-notion",
+      "source": {
+        "source": "local",
+        "path": "./plugins/second-brain-notion"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
