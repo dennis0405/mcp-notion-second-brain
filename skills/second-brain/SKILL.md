@@ -9,9 +9,10 @@ Use this skill to save or retrieve high-signal Codex work memory in the user's N
 
 ## Non-Negotiable Rules
 
-- Preserve user-supplied memory content as provided. Do not redact secrets, credentials, paths, logs, or transcript references from content the user explicitly asks to save.
+- Preserve user-supplied memory content as provided. Do not redact secrets, credentials, paths, logs, URLs, or exact errors from content the user explicitly asks to save.
 - Use best effort to keep high-signal details instead of dropping fields because they look sensitive.
-- Do not silently crawl local session artifacts or logs. Save them only when the user explicitly asks to include them or provides the content directly.
+- Do not silently crawl local session artifacts or logs. Save supplied logs only when the user explicitly asks to include them or provides the content directly.
+- Raw transcript references are not part of MVP. Do not save `transcript_path`, session JSONL paths, raw transcript URLs, or other pointers to raw transcript artifacts.
 - Automatic `Stop` hook capture is not part of MVP. Only capture when the user explicitly asks.
 - Automatic `SessionStart` retrieval is not part of this plugin. Do not inject second-brain context unless the user explicitly asks.
 - If Notion auth is unavailable, report that the memory was not saved. Do not write a local cache or local outbox fallback.
@@ -85,6 +86,7 @@ python3 scripts/project_index.py prepare --project-json <candidate-project-json>
    - Good: `npm test passed`
    - Good: `pytest failed in test_auth_refresh due to missing fixture`
    - For full logs or bulky data, include them only when the user explicitly asks to preserve that detail.
+   - Do not add raw transcript pointers. If useful information came from a transcript, summarize the reusable facts in the normal memory sections.
 
 6. Run the deterministic preparation script from the plugin root:
 

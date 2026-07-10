@@ -1,15 +1,58 @@
 {
-  "title": "Fix auth middleware redirect loop",
-  "memory_type": "bugfix",
-  "repo": "web-app",
-  "tags": ["auth", "middleware"],
-  "related_files": ["middleware.ts", "src/auth/session.ts"],
-  "summary": "Fixed redirect loop by excluding auth callback routes from middleware refresh logic.",
-  "context": "Next.js app middleware was refreshing cookies before checking auth callback paths.",
-  "what_was_learned": ["Matcher order matters", "Cookie refresh can trigger redirect loops"],
-  "decisions": ["Keep auth callback routes outside middleware refresh"],
-  "commands_and_results": ["npm test passed"],
-  "gotchas": ["Do not include raw auth callback routes in middleware matcher"],
-  "followups": ["Add regression test if middleware changes again"],
-  "retrieval_hints": ["auth redirect loop", "middleware matcher", "cookie refresh"]
+  "title": "Second Brain Notion uses standalone MCP with explicit-only retrieval",
+  "memory_type": "architecture",
+  "project_name": "second brain",
+  "project_page_url": "https://app.notion.com/p/<project-page-id>",
+  "repo": "mcp-notion-second-brain",
+  "repo_url": "https://github.com/<owner>/mcp-notion-second-brain",
+  "branch": "main",
+  "cwd": "<plugin-root>",
+  "source_kind": "manual",
+  "status": "active",
+  "confidence": "high",
+  "storage_mode": "stored-as-provided",
+  "pinned": false,
+  "tags": ["second-brain", "notion", "mcp", "explicit-retrieval"],
+  "related_files": [
+    "skills/second-brain/SKILL.md",
+    "skills/second-brain/references/notion-memory-database.md",
+    "config/notion-database-schemas.sql",
+    "scripts/capture_memory.py",
+    "scripts/project_index.py"
+  ],
+  "related_refs": ["https://github.com/<owner>/mcp-notion-second-brain"],
+  "summary": "The plugin stores reusable Codex work memory in private Notion databases through standalone Notion MCP only when the user explicitly asks.",
+  "context": "The MVP intentionally excludes automatic SessionStart retrieval, automatic Stop hook capture, local cache, local outbox, and direct Python access to Notion OAuth tokens.",
+  "what_was_learned": [
+    "Use Notion as the only persistence layer in the MVP.",
+    "Resolve or create a Codex Project Index row before saving project-aware memories.",
+    "Store tags as newline-separated rich text so users can add arbitrary tags without schema changes."
+  ],
+  "decisions": [
+    "Use standalone Notion MCP instead of the Codex apps connector.",
+    "Save only on explicit user request.",
+    "Retrieve second-brain context only on explicit user request.",
+    "Keep workspace-specific Notion page, database, and data source IDs in ignored local config."
+  ],
+  "commands_and_results": [
+    "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests passed",
+    "python3 tools/validate_plugin.py <plugin-root> passed"
+  ],
+  "gotchas": [
+    "Do not commit config/second-brain.local.json.",
+    "Notion relation properties expect the related Project Index page URL as a JSON array string.",
+    "If Notion auth or schema validation fails, report the failed save instead of writing a local fallback copy."
+  ],
+  "followups": [
+    "After creating the Notion databases, copy config/second-brain.example.json to config/second-brain.local.json and fill local IDs.",
+    "Add project-specific tags and retrieval hints when adapting this sample to another workspace."
+  ],
+  "retrieval_hints": [
+    "second brain explicit retrieval",
+    "notion mcp storage",
+    "project index relation",
+    "no session start hook",
+    "no stop hook capture",
+    "no local cache"
+  ]
 }

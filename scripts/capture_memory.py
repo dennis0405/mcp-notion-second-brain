@@ -41,7 +41,7 @@ def prepare_record(candidate: dict[str, Any], *, cwd: str | None = None) -> dict
 
     record["duplicate_key"] = record.get("duplicate_key") or compute_duplicate_key(record)
     record["content_hash"] = compute_content_hash(record["body_markdown"])
-    validation = validate_record(record, mvp_write=True)
+    validation = validate_record(record)
 
     return {
         "status": "prepared" if validation.ok else "blocked",

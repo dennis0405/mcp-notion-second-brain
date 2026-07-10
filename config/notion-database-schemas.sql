@@ -23,7 +23,7 @@ CREATE TABLE "Codex Memory" (
   "Branch" RICH_TEXT,
   "CWD" RICH_TEXT,
   "Session ID" RICH_TEXT,
-  "Source Kind" SELECT('manual':green, 'session-start':gray, 'imported':blue, 'stop-hook':orange),
+  "Source Kind" SELECT('manual':green, 'imported':blue),
   "Source Date" DATE,
   "Last Verified At" DATE,
   "Tags" RICH_TEXT,

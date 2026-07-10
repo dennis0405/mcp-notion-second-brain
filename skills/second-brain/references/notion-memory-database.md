@@ -38,6 +38,8 @@ Required properties:
 
 `Storage Mode` defaults to `stored-as-provided`.
 
+`Source Kind` is `manual` for normal user-requested captures and `imported` for explicit imports. Automatic `session-start` and `stop-hook` writes are not part of the MVP schema.
+
 `Project` is a relation to `Codex Project Index`. Notion MCP represents relation values as JSON arrays of page URLs, for example:
 
 ```json

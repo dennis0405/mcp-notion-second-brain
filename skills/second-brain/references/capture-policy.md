@@ -25,6 +25,7 @@ Do not save:
 - general public knowledge already documented elsewhere
 - one-off build noise
 - local session artifacts that the user did not explicitly ask to save
+- raw transcript paths, raw transcript URLs, session JSONL paths, or pointers to transcript artifacts
 
 ## Ambiguous Cases
 

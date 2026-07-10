@@ -23,18 +23,26 @@ class MemorySchemaTests(unittest.TestCase):
         result = validate_record(valid_record())
         self.assertTrue(result.ok, result.errors)
 
-    def test_stop_hook_rejected_in_mvp(self):
+    def test_stop_hook_source_kind_rejected(self):
         record = valid_record()
         record["source_kind"] = "stop-hook"
         result = validate_record(record)
         self.assertFalse(result.ok)
         self.assertTrue(any("source_kind" in error for error in result.errors))
 
-    def test_transcript_field_allowed(self):
+    def test_session_start_source_kind_rejected(self):
+        record = valid_record()
+        record["source_kind"] = "session-start"
+        result = validate_record(record)
+        self.assertFalse(result.ok)
+        self.assertTrue(any("source_kind" in error for error in result.errors))
+
+    def test_raw_transcript_reference_field_rejected(self):
         record = valid_record()
         record["transcript_path"] = "/tmp/raw.jsonl"
         result = validate_record(record)
-        self.assertTrue(result.ok, result.errors)
+        self.assertFalse(result.ok)
+        self.assertTrue(any("raw transcript" in error for error in result.errors))
 
     def test_invalid_storage_mode_rejected(self):
         record = valid_record()

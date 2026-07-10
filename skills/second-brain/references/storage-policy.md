@@ -4,10 +4,16 @@ Second-brain memory is private to the user's Notion workspace. Store user-approv
 
 ## Preservation
 
-- Do not redact or mask secrets, credentials, paths, logs, URLs, or transcript references from content the user explicitly asks to save.
+- Do not redact or mask secrets, credentials, paths, logs, URLs, or exact errors from content the user explicitly asks to save.
 - Preserve useful command output, exact errors, IDs, and setup details when they make future retrieval or debugging better.
 - Prefer summarizing noisy output, but do not drop detail just because it looks sensitive.
 - If a field is not mapped to a Notion property, keep it in the page body under additional data when possible.
+
+## Raw Transcript References
+
+- Do not store `transcript_path`, session JSONL paths, raw transcript URLs, or pointers to raw transcript artifacts.
+- If useful information came from a transcript, summarize the reusable facts in the normal memory sections.
+- If a user asks to preserve an exact raw transcript reference, report that raw transcript references are outside the MVP storage contract.
 
 ## Local Storage
 
@@ -17,4 +23,4 @@ Second-brain memory is private to the user's Notion workspace. Store user-approv
 
 ## Session Artifacts
 
-Do not silently crawl local session artifacts or logs. If the user explicitly asks to save supplied session data, preserve it as requested.
+Do not silently crawl local session artifacts or logs. If the user explicitly asks to save supplied session data, summarize reusable facts without adding raw transcript references.

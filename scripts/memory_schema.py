@@ -22,8 +22,19 @@ MEMORY_TYPES = {
 STATUSES = {"active", "needs-review", "stale", "archived"}
 CONFIDENCES = {"high", "medium", "low"}
 STORAGE_MODES = {"stored-as-provided", "needs-review"}
-SOURCE_KINDS = {"manual", "imported", "session-start", "stop-hook"}
-MVP_WRITE_SOURCE_KINDS = {"manual", "imported"}
+SOURCE_KINDS = {"manual", "imported"}
+RAW_TRANSCRIPT_REFERENCE_FIELDS = {
+    "raw_transcript_path",
+    "raw_transcript_reference",
+    "raw_transcript_url",
+    "session_jsonl_path",
+    "session_log_path",
+    "session_transcript_path",
+    "transcript_file",
+    "transcript_path",
+    "transcript_reference",
+    "transcript_url",
+}
 
 REQUIRED_FIELDS = {
     "title",
@@ -76,7 +87,7 @@ def normalize_record(record: dict[str, Any]) -> dict[str, Any]:
     return normalized
 
 
-def validate_record(record: dict[str, Any], *, mvp_write: bool = True) -> ValidationResult:
+def validate_record(record: dict[str, Any]) -> ValidationResult:
     errors: list[str] = []
 
     missing = sorted(field for field in REQUIRED_FIELDS if not record.get(field))
@@ -102,11 +113,15 @@ def validate_record(record: dict[str, Any], *, mvp_write: bool = True) -> Valida
     source_kind = record.get("source_kind")
     if source_kind and source_kind not in SOURCE_KINDS:
         errors.append(f"invalid source_kind: {source_kind}")
-    if mvp_write and source_kind and source_kind not in MVP_WRITE_SOURCE_KINDS:
-        errors.append(f"source_kind is not enabled for MVP write: {source_kind}")
 
     body = str(record.get("body_markdown", ""))
     if not body.strip():
         errors.append("body_markdown must not be empty")
+
+    raw_transcript_fields = sorted(
+        field for field in RAW_TRANSCRIPT_REFERENCE_FIELDS if record.get(field)
+    )
+    for field in raw_transcript_fields:
+        errors.append(f"raw transcript references are not supported: {field}")
 
     return ValidationResult(ok=not errors, errors=errors)

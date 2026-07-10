@@ -73,10 +73,12 @@ This MVP does not use a local cache or outbox. Notion is the only persistence la
 ## Prepare a Memory Record
 
 ```bash
-python3 scripts/capture_memory.py prepare --record-json sample.json
+python3 scripts/capture_memory.py prepare --record-json tests/fixtures/sample_memory_record.json
 ```
 
 On success, use the returned `notion.properties` and `notion.content` with the Notion MCP create/update page tool.
+
+Memory records use `source_kind = manual` for normal user-requested captures and `source_kind = imported` for explicit imports. Raw transcript references such as `transcript_path`, session JSONL paths, or raw transcript URLs are intentionally rejected in the MVP; summarize useful transcript-derived facts into the normal memory sections instead.
 
 For project-aware capture, first resolve or create the project:
 
