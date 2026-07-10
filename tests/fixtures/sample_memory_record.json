@@ -1,0 +1,15 @@
+{
+  "title": "Fix auth middleware redirect loop",
+  "memory_type": "bugfix",
+  "repo": "web-app",
+  "tags": ["auth", "middleware"],
+  "related_files": ["middleware.ts", "src/auth/session.ts"],
+  "summary": "Fixed redirect loop by excluding auth callback routes from middleware refresh logic.",
+  "context": "Next.js app middleware was refreshing cookies before checking auth callback paths.",
+  "what_was_learned": ["Matcher order matters", "Cookie refresh can trigger redirect loops"],
+  "decisions": ["Keep auth callback routes outside middleware refresh"],
+  "commands_and_results": ["npm test passed"],
+  "gotchas": ["Do not include raw auth callback routes in middleware matcher"],
+  "followups": ["Add regression test if middleware changes again"],
+  "retrieval_hints": ["auth redirect loop", "middleware matcher", "cookie refresh"]
+}

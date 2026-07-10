@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+config/second-brain.local.json
+config/*.local.json
+.env
+.env.*
+!.env.example
+.agents
+.codex

@@ -1,0 +1,9 @@
+{
+  "notion_root_page_url": "https://app.notion.com/p/<your-root-page-id>",
+  "root_page_id": "<your-root-page-id>",
+  "memory_database_id": "",
+  "memory_data_source_url": "collection://<your-memory-data-source-id>",
+  "project_database_id": "",
+  "project_data_source_url": "collection://<your-project-data-source-id>",
+  "max_manual_retrieval_results": 5
+}

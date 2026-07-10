@@ -1,0 +1,32 @@
+{
+  "name": "second-brain-notion",
+  "version": "0.1.0",
+  "description": "Capture and retrieve reusable Codex work memories in Notion on explicit request.",
+  "author": {
+    "name": "Personal"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "notion",
+    "second-brain",
+    "memory",
+    "knowledge-management"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Second Brain Notion",
+    "shortDescription": "Manually save and retrieve Codex work memories with Notion.",
+    "longDescription": "Stores decisions, bugfixes, how-tos, architecture notes, gotchas, and session summaries in dedicated Notion databases. Retrieval happens only when the user explicitly invokes the second-brain workflow.",
+    "developerName": "Personal",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "Use $second-brain to save this session as reusable Notion memory.",
+      "Use $second-brain to remember this decision.",
+      "Use $second-brain to capture this bugfix."
+    ],
+    "brandColor": "#111111"
+  },
+  "mcpServers": "./.mcp.json"
+}

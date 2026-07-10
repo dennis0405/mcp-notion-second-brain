@@ -1,0 +1,17 @@
+interface:
+  display_name: "Second Brain"
+  short_description: "Capture reusable Codex work memory into Notion."
+  brand_color: "#111111"
+  default_prompt: "Save this session as reusable second-brain memory."
+
+policy:
+  allow_implicit_invocation: false
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "notion"
+      description: "Notion MCP access for creating and updating memory pages"
+      transport: "streamable_http"
+      url: "https://mcp.notion.com/mcp"
+
