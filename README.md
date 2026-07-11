@@ -1,8 +1,10 @@
 # Second Brain Notion
 
-Codex에서 명시적으로 요청한 작업 기억을 Notion에 저장하고 다시 찾아 쓰기 위한 Codex plugin marketplace repo입니다.
+Codex에서 명시적으로 요청한 작업 기억을 Notion에 저장하고 다시 찾아 쓰기 위한 
+Codex plugin marketplace repo입니다.
 
-이 repo는 Codex marketplace layout을 따릅니다. 사용자는 `~/.agents/plugins/marketplace.json`을 직접 수정하지 않고 GitHub repo를 marketplace로 등록한 뒤 plugin을 설치할 수 있습니다.
+이 repo는 Codex marketplace layout을 따릅니다. 
+사용자는 GitHub repo를 marketplace로 등록한 뒤 plugin을 설치할 수 있습니다.
 
 ```text
 .
@@ -123,7 +125,7 @@ $second-brain 이 결정 내용을 memory로 저장해줘.
 프로젝트에 연결해서 저장:
 
 ```text
-$second-brain my project 프로젝트에 현재 설정 과정을 저장해줘.
+$second-brain {my_project} 프로젝트에 현재 설정 과정을 저장해줘.
 ```
 
 조회:
